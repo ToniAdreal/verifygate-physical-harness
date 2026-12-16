@@ -1,0 +1,24 @@
+# Stage 1 submission descriptor — Agent Harness on Physical-Engineering's Last Exam
+# (Kaggle, Google Cloud AI Research). Fields follow the competition's
+# Stage 1 packaging: public repo + submission.yaml + serve.py/harness.py
+# + open-source license + artifacts/ (<=512 MiB).
+name: verifygate-physical-harness
+version: 0.1.0
+entrypoints:
+  harness: harness.py
+  serve: serve.py
+license: MIT
+runtime:
+  language: python
+  dependencies: []  # standard library only
+artifacts_dir: artifacts
+approach:
+  summary: >
+    Propose-verify-record harness: a model adapter proposes answers;
+    deterministic checks (SI dimensional analysis, physical bounds,
+    equilibrium residuals) decide PASS/FAIL and name failures; bounded
+    retries with structured feedback; every step appended to a
+    SHA-256 hash-chained evidence log for bit-for-bit replay.
+  deterministic_verification: true
+  model_self_report_trusted: false
+status: stage1-skeleton  # stub adapter; sponsored-model adapter wired at Stage 2
